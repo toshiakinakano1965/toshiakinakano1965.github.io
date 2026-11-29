@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夏の高原、車山の空</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
+   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
+   PICTURE: 旅を代表する一枚を全幅の表紙に
+   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
+--river:light-dark(#2c6e49,#8fd19e);--lotus:light-dark(#2a5d9f,#7fb2ea);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+a{color:inherit}
+.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
+.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.lead p{margin:0 0 1.1em;max-width:34em}
+.map{background:var(--paper);border-radius:6px;padding:18px}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.date{position:sticky;top:84px;align-self:start}
+.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
+.text p{margin:0 0 1.1em;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.grid figure{margin:0}
+.grid .wide{grid-column:1/-1}
+.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
+.grid .tall img{aspect-ratio:3/4}
+.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
+.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
+.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
+.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
+.end p{max-width:36em;margin:0 0 1em}
+.end .back{font-size:14px;color:var(--mute)}
+img{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
+.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/p11.jpg" alt="車山から見渡す夏の高原">
+  <div class="cover-in">
+    <h1>夏の高原、車山の空</h1>
+    <p class="sans">佐久穂・蓼科・霧ヶ峰・諏訪　2023年8月3日〜6日</p>
+  </div>
+</header>
+
+<nav class="nav sans" aria-label="日ごとの目次">
+  <div class="scroll">
+    <a href="#d1">8/3 高原のコース</a><a href="#d2">8/4 蓼科</a><a href="#d3">8/5 車山</a><a href="#d4">8/6 諏訪</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="lead solo">
+    <div>
+      <p>2023年の夏、僕らは八ヶ岳の北のほうから諏訪まで、高原をつないで旅をした。下界は猛暑だったけれど、標高が上がるたびに、風は少しずつ涼しくなった。</p>
+    </div>
+  </section>
+
+  <section class="day" id="d1">
+    <div class="date"><b>8.3</b><span class="sans">木曜日</span></div>
+    <div class="text">
+      <h2>カートの横で</h2>
+      <p class="place sans">佐久穂</p>
+      <p>初日は高原のコースでゴルフをした。カートの横で妻が帽子をかぶりなおす。遠くの山並みには、夏の雲がゆっくりと流れていた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/f-p01.jpg" alt="高原のゴルフ場でカートの横に立つ妻" loading="lazy"><figcaption class="sans">高原のコース。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d2">
+    <div class="date"><b>8.4</b><span class="sans">金曜日</span></div>
+    <div class="text">
+      <h2>岩の峠と、湿原の小屋</h2>
+      <p class="place sans">北八ヶ岳 → 蓼科</p>
+      <p>翌日はロープウェイで山の上にあがった。ごつごつした岩のあいだに、ダケカンバやシラビソが風に枝をなびかせている。妻は岩に腰かけて、足もとの緑を見下ろした。</p>
+      <p>山をおりて、小さな池と、草原の中の三角屋根の小屋をたずね、蓼科の温泉で汗を流した。夜は、木の窓の明るい店で、妻と息子と三人でテーブルを囲んだ。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/f-p02.jpg" alt="岩に腰かける妻" loading="lazy"><figcaption class="sans">岩の上で。</figcaption></figure>
+        <figure class="full"><img src="images/p03.jpg" alt="岩場と針葉樹と青空" loading="lazy"><figcaption class="sans">山の上の岩場。</figcaption></figure>
+        <figure><img src="images/p04.jpg" alt="森に囲まれた静かな池" loading="lazy"><figcaption class="sans">森の池。</figcaption></figure>
+        <figure><img src="images/p05.jpg" alt="草原の木道と三角屋根の小屋" loading="lazy"><figcaption class="sans">三角屋根の小屋。</figcaption></figure>
+        <figure class="wide"><img src="images/p06.jpg" alt="蓼科温泉の標柱" loading="lazy"><figcaption class="sans">蓼科温泉。</figcaption></figure>
+        <figure class="full"><img src="images/f-p07.jpg" alt="食卓を囲む妻と息子" loading="lazy"><figcaption class="sans">夜のテーブル。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d3">
+    <div class="date"><b>8.5</b><span class="sans">土曜日</span></div>
+    <div class="text">
+      <h2>車山の頂上</h2>
+      <p class="place sans">霧ヶ峰（車山）</p>
+      <p>霧ヶ峰の車山に登った。頂上には、白い球をのせた気象レーダーの建物が立っている。展望台の手すりから見下ろすと、なだらかな草原がどこまでも波うっていた。</p>
+      <p>山頂の標柱の前で、二人並んで写真を撮った。遠くには北アルプスから南アルプスまで、日本の屋根がずらりと並んでいる。草原の道しるべが、次の行き先を指していた。</p>
+      <div class="grid">
+        <figure><img src="images/p08.jpg" alt="白い球をのせたレーダーの建物" loading="lazy"><figcaption class="sans">車山の気象レーダー。</figcaption></figure>
+        <figure><img src="images/f-p09.jpg" alt="展望台の手すりにもたれる妻" loading="lazy"><figcaption class="sans">展望台で。</figcaption></figure>
+        <figure><img src="images/f-p10.jpg" alt="車山の山頂標柱の前に立つ二人" loading="lazy"><figcaption class="sans">車山の頂上。</figcaption></figure>
+        <figure><img src="images/p11.jpg" alt="なだらかに波うつ夏の草原" loading="lazy"><figcaption class="sans">霧ヶ峰の草原。</figcaption></figure>
+        <figure><img src="images/p12.jpg" alt="草原の道しるべ" loading="lazy"><figcaption class="sans">道しるべ。</figcaption></figure>
+        <figure><img src="images/p13.jpg" alt="雲の下に広がる高原" loading="lazy"><figcaption class="sans">夏の雲。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d4">
+    <div class="date"><b>8.6</b><span class="sans">日曜日</span></div>
+    <div class="text">
+      <h2>御柱と、七夕の飾り</h2>
+      <p class="place sans">諏訪</p>
+      <p>最終日は諏訪へおりた。森の中に、まっすぐな御柱が空に向かって立っていた。七年に一度、山から曳き出される柱だという。</p>
+      <p>門前の手水には七夕の笹飾りが揺れていて、妻は手を清めながら、その短冊を見上げていた。古い屋敷の座敷を見学し、帰りがけには川に架かった木の太鼓橋をながめた。</p>
+      <div class="grid">
+        <figure class="full"><img src="images/p14.jpg" alt="森の中に立つ御柱" loading="lazy"><figcaption class="sans">御柱。</figcaption></figure>
+        <figure><img src="images/p15.jpg" alt="山あいの建物と広場のパラソル" loading="lazy"><figcaption class="sans">山あいの広場。</figcaption></figure>
+        <figure><img src="images/f-p16.jpg" alt="七夕飾りの下で手を清める妻" loading="lazy"><figcaption class="sans">七夕の手水。</figcaption></figure>
+        <figure><img src="images/p17.jpg" alt="古い屋敷の座敷" loading="lazy"><figcaption class="sans">古い座敷。</figcaption></figure>
+        <figure><img src="images/p18.jpg" alt="川に架かる木の太鼓橋" loading="lazy"><figcaption class="sans">木の太鼓橋。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>高原の夏は短い。でも、その短さのぶんだけ、空の青さが濃く見える。</p>
+    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
+    <p class="back sans">2023年8月の写真から　文・写真　中野 年章</p>
+  </div>
+</footer>
+
+</body>
+</html>

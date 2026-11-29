@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤道の近くのクリスマス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
+   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
+   PICTURE: 旅を代表する一枚を全幅の表紙に
+   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
+--river:light-dark(#1f6f6a,#6cc6bd);--lotus:light-dark(#c2462d,#ef8a6e);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+a{color:inherit}
+.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
+.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.lead p{margin:0 0 1.1em;max-width:34em}
+.map{background:var(--paper);border-radius:6px;padding:18px}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.date{position:sticky;top:84px;align-self:start}
+.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
+.text p{margin:0 0 1.1em;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.grid figure{margin:0}
+.grid .wide{grid-column:1/-1}
+.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
+.grid .tall img{aspect-ratio:3/4}
+.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
+.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
+.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
+.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
+.end p{max-width:36em;margin:0 0 1em}
+.end .back{font-size:14px;color:var(--mute)}
+img{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
+.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/p03.jpg" alt="ガーデンズ・バイ・ザ・ベイのスーパーツリーと噴水">
+  <div class="cover-in">
+    <h1>赤道の近くのクリスマス</h1>
+    <p class="sans">シンガポール　2016年12月26日〜29日</p>
+  </div>
+</header>
+
+<nav class="nav sans" aria-label="日ごとの目次">
+  <div class="scroll">
+    <a href="#d1">12/26 ベイ</a><a href="#d2">12/27 動物園</a><a href="#d3">12/28 街</a><a href="#d4">12/29 セントーサ</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="lead solo">
+    <div>
+      <p>2016年のクリスマスのあと、僕らは三人でシンガポールへ飛んだ。日本は真冬なのに、ここは一年じゅう夏の町だ。湿った空気と、ぎらぎらした緑と、空に向かって伸びる高層ビル。</p>
+      <p>この旅の写真には、僕はほとんど写っていない。カメラはずっと僕の手の中にあった。そのかわり、妻と息子の夏服姿がたくさん残っている。</p>
+    </div>
+  </section>
+
+  <section class="day" id="d1">
+    <div class="date"><b>12.26</b><span class="sans">月曜日</span></div>
+    <div class="text">
+      <h2>鉄の木の庭</h2>
+      <p class="place sans">ガーデンズ・バイ・ザ・ベイ → スリ・マリアマン寺院</p>
+      <p>最初の朝、マリーナ湾の公園を歩いた。遠くに屋上に船をのせたようなホテルが見え、その手前の芝生で妻が少しまぶしそうに笑った。ガーデンズ・バイ・ザ・ベイでは、鉄でできた巨大な木が何本も空に向かって枝を広げていた。</p>
+      <p>午後はチャイナタウンのヒンドゥー寺院へ。塔の上には色とりどりの神さまの像がぎっしりと並んでいた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/f-p01.jpg" alt="マリーナ湾の公園に立つ妻" loading="lazy"><figcaption class="sans">マリーナ湾の朝。</figcaption></figure>
+        <figure class="full"><img src="images/f-p02.jpg" alt="スーパーツリーを背にピースをする息子" loading="lazy"><figcaption class="sans">鉄の木の下で。</figcaption></figure>
+        <figure class="wide"><img src="images/p04.jpg" alt="見上げたスーパーツリー" loading="lazy"><figcaption class="sans">見上げると、鉄の枝。</figcaption></figure>
+        <figure class="full"><img src="images/p05.jpg" alt="色とりどりの像が並ぶヒンドゥー寺院の塔" loading="lazy"><figcaption class="sans">スリ・マリアマン寺院。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d2">
+    <div class="date"><b>12.27</b><span class="sans">火曜日</span></div>
+    <div class="text">
+      <h2>緑の中の動物園</h2>
+      <p class="place sans">シンガポール動物園</p>
+      <p>二日目は動物園へ。熱帯の森の中に、柵の少ない展示が続いていた。恐竜の像の前で、息子は「Singapore」と書かれたTシャツを着て得意そうに立っていた。草地ではカンガルーがのんびりと座りこみ、湖のほとりでは、息子が木陰から水面を眺めていた。</p>
+      <div class="grid">
+        <figure class="tall"><img src="images/f-p06.jpg" alt="恐竜の像の前に立つ息子" loading="lazy"><figcaption class="sans">恐竜と息子。</figcaption></figure>
+        <figure class="tall"><img src="images/p09.jpg" alt="草地に座るカンガルー" loading="lazy"><figcaption class="sans">のんびりしたカンガルー。</figcaption></figure>
+        <figure class="wide"><img src="images/f-p10.jpg" alt="湖のほとりの木陰に立つ息子" loading="lazy"><figcaption class="sans">湖のほとりで。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d3">
+    <div class="date"><b>12.28</b><span class="sans">水曜日</span></div>
+    <div class="text">
+      <h2>白いホテルと、高層ビル</h2>
+      <p class="place sans">シンガポール市内</p>
+      <p>昼はカフェで、息子がガラスのポットに入ったお茶を前にくつろいでいた。夕方には、芝生の広場の向こうにそびえる高層ビル群を眺め、白いコロニアル様式のホテルを見上げた。夜、巨大なホテルの吹き抜けをのぞきこむと、何十階分もの廊下が光の筋になって重なっていた。</p>
+      <div class="grid">
+        <figure class="full"><img src="images/f-p11.jpg" alt="カフェでお茶を前にした息子" loading="lazy"><figcaption class="sans">カフェでひと休み。</figcaption></figure>
+        <figure><img src="images/p12.jpg" alt="芝生の広場と高層ビル群" loading="lazy"><figcaption class="sans">高層ビルの町。</figcaption></figure>
+        <figure><img src="images/p13.jpg" alt="白いコロニアル様式のホテル" loading="lazy"><figcaption class="sans">白いホテル。</figcaption></figure>
+        <figure class="full"><img src="images/p14.jpg" alt="見下ろした巨大な吹き抜け" loading="lazy"><figcaption class="sans">夜の吹き抜け。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d4">
+    <div class="date"><b>12.29</b><span class="sans">木曜日</span></div>
+    <div class="text">
+      <h2>島のテーマパーク</h2>
+      <p class="place sans">セントーサ島</p>
+      <p>最後の日はセントーサ島のテーマパークで一日を過ごした。大きな日よけの屋根の下を抜けると、映画の世界がそのまま並んでいた。夕方、妻と息子が並んで自撮りをした。二人とも、一日遊びつくした顔をしていた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/p15.jpg" alt="大きな日よけの屋根が並ぶ広場" loading="lazy"><figcaption class="sans">テーマパークの入口。</figcaption></figure>
+        <figure class="full"><img src="images/f-p17.jpg" alt="並んで自撮りする息子と妻" loading="lazy"><figcaption class="sans">遊びつくした二人。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>年の瀬に、赤道の近くで汗をかく。それはそれで、ずいぶんぜいたくな冬休みだった。</p>
+    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
+    <p class="back sans">2016年12月の写真から　文・写真　中野 年章</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中華街、鈴鹿、鎌倉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
+   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
+   PICTURE: 旅を代表する一枚を全幅の表紙に
+   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
+--river:light-dark(#a32a2a,#e57a74);--lotus:light-dark(#3f6f3a,#8ec383);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+a{color:inherit}
+.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
+.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.lead p{margin:0 0 1.1em;max-width:34em}
+.map{background:var(--paper);border-radius:6px;padding:18px}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.date{position:sticky;top:84px;align-self:start}
+.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
+.text p{margin:0 0 1.1em;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.grid figure{margin:0}
+.grid .wide{grid-column:1/-1}
+.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
+.grid .tall img{aspect-ratio:3/4}
+.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
+.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
+.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
+.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
+.end p{max-width:36em;margin:0 0 1em}
+.end .back{font-size:14px;color:var(--mute)}
+img{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
+.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/p11.jpg" alt="鎌倉の竹林を見上げた眺め">
+  <div class="cover-in">
+    <h1>中華街、鈴鹿、鎌倉</h1>
+    <p class="sans">横浜中華街・鈴鹿サーキット・鎌倉　2017年10月7日〜9日</p>
+  </div>
+</header>
+
+<nav class="nav sans" aria-label="日ごとの目次">
+  <div class="scroll">
+    <a href="#d1">10/7 中華街</a><a href="#d2">10/8 鈴鹿</a><a href="#d3">10/9 鎌倉</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="lead solo">
+    <div>
+      <p>2017年の十月の三連休は、ずいぶん欲張りな三日間だった。横浜の中華街から始まり、鈴鹿のF1を観て、最後は鎌倉の竹林を妻と歩いた。</p>
+    </div>
+  </section>
+
+  <section class="day" id="d1">
+    <div class="date"><b>10.7</b><span class="sans">土曜日</span></div>
+    <div class="text">
+      <h2>赤い門と、海の公園</h2>
+      <p class="place sans">横浜中華街 → 山下公園</p>
+      <p>初日は地元の横浜で、妻と中華街を歩いた。極彩色の廟の前で二人並んで自撮り。それから山下公園へ出ると、芝生の向こうにマリンタワーが見えた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/f-p01.jpg" alt="中華街の廟の前で自撮りする僕と妻" loading="lazy"><figcaption class="sans">中華街の廟の前で。</figcaption></figure>
+        <figure class="full"><img src="images/f-p02.jpg" alt="マリンタワーを背にした妻" loading="lazy"><figcaption class="sans">山下公園で。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d2">
+    <div class="date"><b>10.8</b><span class="sans">日曜日</span></div>
+    <div class="text">
+      <h2>サーキットの午後</h2>
+      <p class="place sans">鈴鹿サーキット</p>
+      <p>翌日は鈴鹿サーキットで、F1日本グランプリを観た。青空の下、メインストレートの向こうにグランドスタンドがそびえていた。ピットの近くまで入れる特別なエリアでは、マシンの整備を間近に眺めることができた。</p>
+      <p>昼のコース料理は、海老の前菜にチョコレートのデザート。午後、スタンドは観客で埋めつくされ、遠くで観覧車が回っていた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/p03.jpg" alt="グランドスタンドとメインストレート" loading="lazy"><figcaption class="sans">グランドスタンド。</figcaption></figure>
+        <figure class="full"><img src="images/f-p04.jpg" alt="メインストレートに立つ僕" loading="lazy"><figcaption class="sans">メインストレートで。</figcaption></figure>
+        <figure class="wide"><img src="images/f-p06.jpg" alt="ピットの前で自撮りする僕" loading="lazy"><figcaption class="sans">ピットのすぐそばで。</figcaption></figure>
+        <figure class="full"><img src="images/p08.jpg" alt="海老とサラダの前菜" loading="lazy"><figcaption class="sans">海老の前菜。</figcaption></figure>
+        <figure><img src="images/p09.jpg" alt="チョコレートのデザート" loading="lazy"><figcaption class="sans">デザート。</figcaption></figure>
+        <figure><img src="images/p10.jpg" alt="観客で埋まったスタンドと観覧車" loading="lazy"><figcaption class="sans">午後のスタンド。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d3">
+    <div class="date"><b>10.9</b><span class="sans">月曜日</span></div>
+    <div class="text">
+      <h2>竹の庭</h2>
+      <p class="place sans">鎌倉（報国寺・浄妙寺・杉本寺）</p>
+      <p>最終日は鎌倉へ。竹林の庭に入ると、まっすぐな竹が頭の上で空をふさぎ、緑の光だけがしずかに降りてきた。それから浄妙寺の山門をくぐり、丘の上の洋館のレストランでひと休みした。</p>
+      <p>杉の森の小道を抜けると、茅葺きのお堂に白いのぼりがずらりと並んでいた。三日間の騒がしさが、ここですっと静まった気がした。</p>
+      <div class="grid">
+        <figure><img src="images/p11.jpg" alt="見上げた竹林" loading="lazy"><figcaption class="sans">竹林を見上げる。</figcaption></figure>
+        <figure><img src="images/f-p12.jpg" alt="お寺の前で自撮りする僕と妻" loading="lazy"><figcaption class="sans">鎌倉のお寺で。</figcaption></figure>
+        <figure class="full"><img src="images/f-p13.jpg" alt="浄妙寺の山門と妻" loading="lazy"><figcaption class="sans">浄妙寺の山門。</figcaption></figure>
+        <figure><img src="images/p14.jpg" alt="丘の上の洋館" loading="lazy"><figcaption class="sans">丘の上の洋館。</figcaption></figure>
+        <figure><img src="images/p15.jpg" alt="石灯籠のある庭" loading="lazy"><figcaption class="sans">静かな庭。</figcaption></figure>
+        <figure><img src="images/p16.jpg" alt="杉の森の小道と小さな祠" loading="lazy"><figcaption class="sans">杉の小道。</figcaption></figure>
+        <figure><img src="images/p17.jpg" alt="白いのぼりが並ぶ茅葺きのお堂" loading="lazy"><figcaption class="sans">茅葺きのお堂。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>エンジンの音と、竹の葉の音。同じ三日間の中に、こんなに違う音があった。</p>
+    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
+    <p class="back sans">2017年10月の写真から　文・写真　中野 年章</p>
+  </div>
+</footer>
+
+</body>
+</html>

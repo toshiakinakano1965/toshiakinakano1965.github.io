@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白くまと、洞爺湖の風</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
+   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
+   PICTURE: 旅を代表する一枚を全幅の表紙に
+   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
+--river:light-dark(#1f5f8b,#79b8e0);--lotus:light-dark(#c75b1a,#f2a14d);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+a{color:inherit}
+.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
+.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.lead p{margin:0 0 1.1em;max-width:34em}
+.map{background:var(--paper);border-radius:6px;padding:18px}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.date{position:sticky;top:84px;align-self:start}
+.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
+.text p{margin:0 0 1.1em;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.grid figure{margin:0}
+.grid .wide{grid-column:1/-1}
+.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
+.grid .tall img{aspect-ratio:3/4}
+.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
+.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
+.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
+.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
+.end p{max-width:36em;margin:0 0 1em}
+.end .back{font-size:14px;color:var(--mute)}
+img{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
+.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/f-p13.jpg" alt="洞爺湖を見下ろす展望台">
+  <div class="cover-in">
+    <h1>白くまと、洞爺湖の風</h1>
+    <p class="sans">旭川・札幌・洞爺湖　2024年8月7日〜8日</p>
+  </div>
+</header>
+
+<nav class="nav sans" aria-label="日ごとの目次">
+  <div class="scroll">
+    <a href="#d1">8/7 旭川</a><a href="#d2">8/8 洞爺湖</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="lead solo">
+    <div>
+      <p>2024年の八月、妻と二人で北海道を旅した。旭川の動物園から札幌へ、そして洞爺湖まで。本州の暑さから逃げるような、短い夏休みだった。</p>
+    </div>
+  </section>
+
+  <section class="day" id="d1">
+    <div class="date"><b>8.7</b><span class="sans">水曜日</span></div>
+    <div class="text">
+      <h2>動物園の朝</h2>
+      <p class="place sans">旭川（旭山動物園） → 札幌</p>
+      <p>朝いちばんに動物園へ。水のトンネルの中を、ペンギンがすいすいと飛ぶように泳いでいく。妻はカメラをかまえて夢中になっていた。岩の上では、王様ペンギンが胸を張って立っている。</p>
+      <p>白くまは岩の上を歩き、ときどき鼻を空に向けて、においを確かめていた。アザラシは丸い頭だけを水から出して、こちらを見ている。夜は札幌の街に出た。ネオンの下は、夏休みの人でにぎわっていた。</p>
+      <div class="grid">
+        <figure><img src="images/p01.jpg" alt="岩の上で羽づくろいする鴨" loading="lazy"><figcaption class="sans">池の鴨。</figcaption></figure>
+        <figure><img src="images/f-p02.jpg" alt="水槽のトンネルでカメラをかまえる妻" loading="lazy"><figcaption class="sans">水のトンネル。</figcaption></figure>
+        <figure><img src="images/p03.jpg" alt="岩の上の王様ペンギン" loading="lazy"><figcaption class="sans">王様ペンギン。</figcaption></figure>
+        <figure><img src="images/p04.jpg" alt="水から顔を出すアザラシ" loading="lazy"><figcaption class="sans">アザラシ。</figcaption></figure>
+        <figure><img src="images/p05.jpg" alt="岩の上の白くま" loading="lazy"><figcaption class="sans">白くま。</figcaption></figure>
+        <figure><img src="images/f-p06.jpg" alt="白くまの展示の前の妻" loading="lazy"><figcaption class="sans">白くまの前で。</figcaption></figure>
+        <figure><img src="images/p07.jpg" alt="空を見上げる白くま" loading="lazy"><figcaption class="sans">鼻を空へ。</figcaption></figure>
+        <figure><img src="images/p08.jpg" alt="金網につかまるワオキツネザル" loading="lazy"><figcaption class="sans">ワオキツネザル。</figcaption></figure>
+        <figure class="wide"><img src="images/f-p09.jpg" alt="夜の繁華街に立つ妻" loading="lazy"><figcaption class="sans">夜の札幌。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d2">
+    <div class="date"><b>8.8</b><span class="sans">木曜日</span></div>
+    <div class="text">
+      <h2>サイロの丘から</h2>
+      <p class="place sans">洞爺湖</p>
+      <p>翌日は南へ走り、洞爺湖へ向かった。途中の道ばたで団子を買い、ひまわり畑に寄り道をした。</p>
+      <p>サイロの展望台から見下ろす洞爺湖は、真ん中に島を浮かべて、夏の空を映していた。湖畔には彫刻がいくつも置かれていて、銀色の大きな球が空と芝生をまるごと映していた。夕方、湖のほとりで、妻はオレンジのベストを着て、静かな水面を背に立った。</p>
+      <div class="grid">
+        <figure><img src="images/p10.jpg" alt="橋の欄干の彫刻" loading="lazy"><figcaption class="sans">街の彫刻。</figcaption></figure>
+        <figure><img src="images/p11.jpg" alt="串に刺した団子" loading="lazy"><figcaption class="sans">道ばたの団子。</figcaption></figure>
+        <figure><img src="images/p12.jpg" alt="ひまわりの花" loading="lazy"><figcaption class="sans">ひまわり。</figcaption></figure>
+        <figure><img src="images/f-p13.jpg" alt="洞爺湖を見下ろすベンチの妻" loading="lazy"><figcaption class="sans">洞爺湖を見下ろして。</figcaption></figure>
+        <figure><img src="images/f-p14.jpg" alt="サイロ展望台の看板の前の妻" loading="lazy"><figcaption class="sans">サイロ展望台。</figcaption></figure>
+        <figure><img src="images/p15.jpg" alt="空を映す銀色の球の彫刻" loading="lazy"><figcaption class="sans">銀色の球。</figcaption></figure>
+        <figure><img src="images/p16.jpg" alt="青空の下の人物の彫刻" loading="lazy"><figcaption class="sans">湖畔の彫刻。</figcaption></figure>
+        <figure><img src="images/p17.jpg" alt="湖に面したガラス張りの廊下" loading="lazy"><figcaption class="sans">湖の見える廊下。</figcaption></figure>
+        <figure class="wide"><img src="images/f-p18.jpg" alt="夕方の湖のほとりに立つ妻" loading="lazy"><figcaption class="sans">夕方の湖。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>白くまも、洞爺湖も、北海道の夏はなにもかもが少しだけ涼しげだ。</p>
+    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
+    <p class="back sans">2024年8月の写真から　文・写真　中野 年章</p>
+  </div>
+</footer>
+
+</body>
+</html>

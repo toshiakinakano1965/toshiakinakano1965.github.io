@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大阪の夜と、奈良の古い塔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
+   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
+   PICTURE: 旅を代表する一枚を全幅の表紙に
+   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
+   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
+--river:light-dark(#7a3e2a,#d08a6c);--lotus:light-dark(#3f6f3a,#8ec383);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+a{color:inherit}
+.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
+.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.cover p{margin:0;font-size:15px;opacity:.92}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.lead p{margin:0 0 1.1em;max-width:34em}
+.map{background:var(--paper);border-radius:6px;padding:18px}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.date{position:sticky;top:84px;align-self:start}
+.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
+.text p{margin:0 0 1.1em;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.grid figure{margin:0}
+.grid .wide{grid-column:1/-1}
+.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
+.grid .tall img{aspect-ratio:3/4}
+.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
+.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
+.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
+.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
+.end p{max-width:36em;margin:0 0 1em}
+.end .back{font-size:14px;color:var(--mute)}
+img{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
+.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/p12.jpg" alt="興福寺の五重塔">
+  <div class="cover-in">
+    <h1>大阪の夜と、奈良の古い塔</h1>
+    <p class="sans">大阪・奈良（東大寺・興福寺・唐招提寺・薬師寺）　2014年8月9日〜11日</p>
+  </div>
+</header>
+
+<nav class="nav sans" aria-label="日ごとの目次">
+  <div class="scroll">
+    <a href="#d1">8/9 大阪</a><a href="#d2">8/10 東大寺</a><a href="#d3">8/11 西ノ京</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="lead solo">
+    <div>
+      <p>2014年の夏休み、僕らは三人で大阪と奈良へ出かけた。息子は旅のあいだじゅう、よく食べ、よく歩いた。</p>
+      <p>奈良の寺は、どれも千年以上前からそこにある。そういう場所を家族で歩くと、自分たちの時間がずいぶん短く感じられる。でもそれは、少しも悪い気分ではなかった。</p>
+    </div>
+  </section>
+
+  <section class="day" id="d1">
+    <div class="date"><b>8.9</b><span class="sans">土曜日</span></div>
+    <div class="text">
+      <h2>道頓堀の夜</h2>
+      <p class="place sans">大阪</p>
+      <p>最初の夜は大阪の道頓堀を歩いた。ネオンの下は人でいっぱいで、川沿いの空気まで熱を持っていた。小さな中華料理屋に入り、妻と息子は並んでピースをした。息子はエビチリを前にして、まじめな顔で箸を動かしていた。</p>
+      <div class="grid">
+        <figure class="wide"><img src="images/f-p03.jpg" alt="中華料理屋のカウンターでピースをする妻と息子" loading="lazy"><figcaption class="sans">道頓堀の中華料理屋で。</figcaption></figure>
+        <figure class="full"><img src="images/f-p04.jpg" alt="エビチリを食べる息子" loading="lazy"><figcaption class="sans">エビチリと息子。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d2">
+    <div class="date"><b>8.10</b><span class="sans">日曜日</span></div>
+    <div class="text">
+      <h2>夕暮れの鹿</h2>
+      <p class="place sans">奈良公園・東大寺</p>
+      <p>翌日の夕方、奈良公園に着いた。古いお堂のまわりを歩き、相輪の形をした不思議な塔を見上げた。芝生の上では、白い斑点のある子鹿が草を食んでいた。</p>
+      <p>土塀に囲まれた静かな庭に入ると、妻は帽子をかぶって、しばらく黙って立っていた。木立の向こうには、大仏殿の大きな屋根が見えた。</p>
+      <div class="grid">
+        <figure class="tall"><img src="images/p05.jpg" alt="木立の中の古いお堂" loading="lazy"><figcaption class="sans">夕方のお堂。</figcaption></figure>
+        <figure class="tall"><img src="images/p06.jpg" alt="相輪の形をした塔" loading="lazy"><figcaption class="sans">不思議な形の塔。</figcaption></figure>
+        <figure class="full"><img src="images/p07.jpg" alt="芝生で草を食む子鹿" loading="lazy"><figcaption class="sans">奈良公園の子鹿。</figcaption></figure>
+        <figure class="wide"><img src="images/f-p08.jpg" alt="土塀に囲まれた庭に立つ妻" loading="lazy"><figcaption class="sans">静かな庭で。</figcaption></figure>
+        <figure class="full"><img src="images/p09.jpg" alt="木立の向こうに見える大仏殿の屋根" loading="lazy"><figcaption class="sans">大仏殿の屋根。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="d3">
+    <div class="date"><b>8.11</b><span class="sans">月曜日</span></div>
+    <div class="text">
+      <h2>五重塔と、苔の庭</h2>
+      <p class="place sans">興福寺 → 唐招提寺 → 薬師寺</p>
+      <p>最後の日は、興福寺の五重塔から始めた。下から見上げると、五つの屋根が空に向かって少しずつ小さくなっていく。妻は塔の足もとで、小さく見えた。</p>
+      <p>それから西ノ京へ。唐招提寺では、木漏れ日の落ちる苔の庭がどこまでも続いていた。薬師寺の朱色の回廊は、夏の青空によく映えていた。</p>
+      <div class="grid">
+        <figure class="tall"><img src="images/f-p10.jpg" alt="五重塔の下に立つ妻" loading="lazy"><figcaption class="sans">五重塔の足もとで。</figcaption></figure>
+        <figure class="tall"><img src="images/p11.jpg" alt="東金堂の柱と朱色の綱" loading="lazy"><figcaption class="sans">お堂の柱。</figcaption></figure>
+        <figure class="tall"><img src="images/p12.jpg" alt="広場の向こうに立つ五重塔" loading="lazy"><figcaption class="sans">興福寺の五重塔。</figcaption></figure>
+        <figure class="tall"><img src="images/p13.jpg" alt="石灯籠と町並み" loading="lazy"><figcaption class="sans">石灯籠。</figcaption></figure>
+        <figure><img src="images/p14.jpg" alt="唐招提寺の土塀と石畳の参道" loading="lazy"><figcaption class="sans">唐招提寺の参道。</figcaption></figure>
+        <figure><img src="images/p15.jpg" alt="木漏れ日の落ちる苔の庭" loading="lazy"><figcaption class="sans">苔の庭。</figcaption></figure>
+        <figure class="full"><img src="images/p16.jpg" alt="石碑と朱色の回廊" loading="lazy"><figcaption class="sans">薬師寺の石碑。</figcaption></figure>
+        <figure class="wide"><img src="images/p17.jpg" alt="朱色の回廊と大きな屋根" loading="lazy"><figcaption class="sans">薬師寺の回廊。</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>千年前の塔の下で、僕らは三人でエビチリの話をしていた。旅というのは、たいていそういうふうにできている。</p>
+    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
+    <p class="back sans">2014年8月の写真から　文・写真　中野 年章</p>
+  </div>
+</footer>
+
+</body>
+</html>
