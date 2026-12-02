@@ -1,15 +1,36 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<title>Eastman ETS852 のページへ移動しました ― 中野年章</title>
-<link rel="canonical" href="https://toshiaki-nakano.com/eastman/">
-<meta http-equiv="refresh" content="0; url=../eastman/">
-<meta name="robots" content="noindex">
-<script>location.replace('../eastman/'+location.hash);</script>
-</head>
-<body style="font-family:sans-serif;padding:40px;background:#f6f2ea;color:#16263b">
-<p>このページは <a href="../eastman/">Eastman ETS852 のページ</a> に移動しました。</p>
-<p><a href="../music/">音楽と楽器のページ</a></p>
-</body>
-</html>
+<!-- locked-page v1 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ログイン ― 中野年章</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f2ea;color:#23262d;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
+form{background:#fff;border:1px solid #ddd5c6;border-radius:14px;padding:30px 26px;width:min(320px,86vw)}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:20px;margin:0 0 6px;letter-spacing:.05em}
+p{font-size:12px;color:#6b6a66;margin:0 0 18px;line-height:1.8}
+label{display:block;font-size:12px;color:#6b6a66;margin:12px 0 4px;letter-spacing:.1em}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd5c6;border-radius:8px;background:#fbf9f5}
+button{margin-top:20px;width:100%;font-size:15px;font-weight:600;padding:11px;border:0;border-radius:999px;background:#16263b;color:#f1ece2;cursor:pointer}
+.err{color:#a33;font-size:12px;min-height:1em;margin:10px 0 0}
+a{color:#2f5d7c;font-size:12px}
+</style></head><body>
+<form id="f"><h1>中野年章</h1><p>このページは、ユーザー名とパスワードを知っている方だけが見られます。</p>
+<label for="u">ユーザー名</label><input id="u" autocomplete="username" autocapitalize="off" required>
+<label for="p">パスワード</label><input id="p" type="password" autocomplete="current-password" required>
+<button>ひらく</button><div class="err" id="e"></div>
+<p style="margin:16px 0 0"><a href="/">← トップページへ</a></p></form>
+<script>
+const D={"s": "CB7Rg5xFN8zSyaI39BmASQ==", "n": "X9Y91mI0qMPAH5fE", "c": "MsNe2Lyw8rsF72Pk8ffCzwM62OPyNUafdRZby6UcYCaNFjz0npNARILdJ+Xj2Gz3tkIZ40I+WxLXk6PTXJWXRXwR3qil3mij9yQWrBdFkWNh0juqc9RSkbXvynWcvAtdCh4Pax59Fx3Xxan5pQpchJQrp4HZsa9topQPDKrXznpYMDjWbt7pO3xLOGNOqfouyXUJkcuG2cF1Y9H01kafSN5oSPm91ps1zphDETmVG7aX7D0w38HJsTXM1fxyBjUZXzOKQya2pD5LjubSx1Py5oTJ0Rd7PGqWD14emxZZF9PKI3DkUQ2bkLaHd7nHjhQPe++XOCzszbCKHq9wWidggKFpxhipJQjYjMX7z64x/zHrB6I99JEvt3BdWVFPLLjR3z+v9thqqrABopSuzcDpj5tnHHGkrZep/LTfE6Q4mrkI92HWb6UZ5/bvxvFHLt7UsN1u0Tpcuh1Pm8z06lywXFRZpHOGe6Q+2FphyXPGbTOnZvUT4EV5yCEjegwsK5ufPh6o0I3l+NHbf9xFWXAoStNQ3ATjgxHw6phHLGoo0EswaD8ag4vYANsXk4o1JxFhe9ZTRIi07LXryeySnd9kx5HTs52PVbMBc5tQ2g0/0pWbjTQKrWA2rsuEPJfnru2hDWtUyf0viVqGEE/1D8XiII5XLwR20h1KYU7DljxqTN6bjwgBNKorvlIeKIGKld2NgetOPw7/oOgAjwvt0Ev14MwP1bULgXXnnw7SxzhRFTYDafEtkcWf3QjqaBncBco9JLEQ/mHzts3IY50dZKUWnm9gMbDhAdVcYhQLDFAku+y9DDHm840XjftElAKAsyQUG3MFCfOthLn1obQ5Ru/Ie8QLNzEg5yxg+JLhbtF0zftVWJ4=", "i": 200000};
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(u,p){
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(u+':'+p),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c)));
+  try{localStorage.setItem('site-cred',JSON.stringify([u,p]))}catch(e){}
+  document.open();document.write(t);document.close();
+}
+(async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('site-cred'))}catch(e){}
+  if(c){try{await open_(c[0],c[1]);return}catch(e){try{localStorage.removeItem('site-cred')}catch(_){}}}})();
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();
+  try{await open_(document.getElementById('u').value.trim(),document.getElementById('p').value)}
+  catch(e){document.getElementById('e').textContent='ユーザー名かパスワードが違います。'}});
+</script></body></html>

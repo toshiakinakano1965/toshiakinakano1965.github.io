@@ -1,115 +1,36 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>海ほたるから、房総の最南端へ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<!-- locked-page v1 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ログイン ― 中野年章</title>
 <style>
-/* VOICE: 静かな一人称の旅行記。写真が主役で、文章は余白に置く
-   IDEA: 旅先で書いた一冊の紀行文。各日は一章、写真は貼り込まれたプリント
-   PICTURE: 旅を代表する一枚を全幅の表紙に
-   COLOUR and TYPE: 白い紙と墨色の文字、旅の土地から取った差し色を一つ。Shippori Mincho＋Zen Kaku Gothic New
-   LAYOUT: 全幅の表紙、序文、日ごとの章（日付を左に大きく吊る）、写真は2列のグリッド */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#16120f);--ink:light-dark(#2b211b,#eee4da);--mute:light-dark(#76665a,#b3a497);
---river:light-dark(#1f6f9a,#73b8e0);--lotus:light-dark(#d46a2a,#f6a06a);--line:light-dark(#e7ddd3,#3a2f27);--paper:light-dark(#f6f1ec,#211b16)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
-a{color:inherit}
-.sans{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
-.cover{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;background:#2b211b}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.78))}
-.cover-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
-.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700;text-wrap:balance}
-.cover p{margin:0;font-size:15px;opacity:.92}
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
-.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
-.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--paper);outline:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) 0}
-.lead p{margin:0 0 1.1em;max-width:34em}
-.map{background:var(--paper);border-radius:6px;padding:18px}
-.map svg{width:100%;height:auto;display:block}
-.map figcaption{font-size:13px;color:var(--mute);margin-top:8px}
-.day{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
-.date{position:sticky;top:84px;align-self:start}
-.date b{display:block;font-size:clamp(40px,5vw,52px);line-height:1.05;font-weight:700;color:var(--river)}
-.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
-.day h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
-.place{font-size:13px;color:var(--lotus);margin:0 0 22px}
-.text p{margin:0 0 1.1em;max-width:36em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
-.grid figure{margin:0}
-.grid .wide{grid-column:1/-1}
-.grid img{width:100%;height:100%;max-height:560px;object-fit:cover;display:block;border-radius:3px;background:var(--paper)}
-.grid .tall img{aspect-ratio:3/4}
-.grid figure:not(.tall):not(.wide) img{aspect-ratio:4/3}
-.grid .wide img{aspect-ratio:16/9;object-position:center 62%}
-.grid .full{grid-column:1/-1}.grid figure.full:not(.tall):not(.wide) img{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain;background:none;width:auto;max-width:100%;margin:0 auto}
-figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:6px}
-.end{background:var(--paper);padding:clamp(40px,6vw,80px) 0;margin-top:clamp(24px,4vw,48px)}
-.end p{max-width:36em;margin:0 0 1em}
-.end .back{font-size:14px;color:var(--mute)}
-img{transition:opacity .6s}
-@media(prefers-reduced-motion:reduce){img{transition:none}}
-@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.date{position:static;display:flex;align-items:baseline;gap:12px}.date span{margin:0}}
-@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid .tall img{aspect-ratio:4/5}body{font-size:16px}}
-.lead.solo{grid-template-columns:minmax(0,1fr)}.lead.solo p{max-width:38em}
-</style>
-</head>
-<body>
-
-<header class="cover">
-  <img src="images/p03.jpg" alt="青空の下の野島埼灯台">
-  <div class="cover-in">
-    <h1>海ほたるから、房総の最南端へ</h1>
-    <p class="sans">海ほたる・野島埼　2021年8月29日</p>
-  </div>
-</header>
-
-<nav class="nav sans" aria-label="日ごとの目次">
-  <div class="scroll">
-    <a href="#d1">8/29 房総</a>
-  </div>
-</nav>
-
-<main class="wrap">
-  <section class="lead solo">
-    <div>
-      <p>2021年の夏の終わり、僕らは三人で房総半島へ日帰りのドライブに出かけた。東京湾の真ん中の海ほたるで休み、半島のいちばん南の端まで走った。</p>
-    </div>
-  </section>
-
-  <section class="day" id="d1">
-    <div class="date"><b>8.29</b><span class="sans">日曜日</span></div>
-    <div class="text">
-      <h2>半島のいちばん南</h2>
-      <p class="place sans">海ほたる → 野島埼</p>
-      <p>海ほたるのデッキに出ると、まわりはぐるりと海だった。イルカの像の前で、息子が少し照れながら写真におさまった。</p>
-      <p>房総の南の端、野島埼には白い灯台が立っていた。妻は「房総半島最南端」と彫られた黒い石碑の横で、ポーズをとった。夏の終わりの空は、まだしっかりと青かった。</p>
-      <div class="grid">
-        <figure><img src="images/f-p01.jpg" alt="海ほたるのデッキに立つ息子と妻" loading="lazy"><figcaption class="sans">海ほたるのデッキ。</figcaption></figure>
-        <figure><img src="images/f-p02.jpg" alt="イルカの像の前に立つ息子" loading="lazy"><figcaption class="sans">イルカの像と息子。</figcaption></figure>
-        <figure class="wide"><img src="images/f-p04.jpg" alt="房総半島最南端の石碑の横に立つ妻" loading="lazy"><figcaption class="sans">最南端の石碑。</figcaption></figure>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="end">
-  <div class="wrap">
-    <p>写真はたった四枚。でも、海と灯台と、夏の終わりの青空があれば、日帰りの旅としては十分だった。</p>
-    <p class="back sans"><a href="../">← 旅の記録の一覧へ</a>　<a href="../../">トップページへ</a></p>
-    <p class="back sans">2021年8月の写真から　文・写真　中野 年章</p>
-  </div>
-</footer>
-
-</body>
-</html>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f2ea;color:#23262d;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
+form{background:#fff;border:1px solid #ddd5c6;border-radius:14px;padding:30px 26px;width:min(320px,86vw)}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:20px;margin:0 0 6px;letter-spacing:.05em}
+p{font-size:12px;color:#6b6a66;margin:0 0 18px;line-height:1.8}
+label{display:block;font-size:12px;color:#6b6a66;margin:12px 0 4px;letter-spacing:.1em}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd5c6;border-radius:8px;background:#fbf9f5}
+button{margin-top:20px;width:100%;font-size:15px;font-weight:600;padding:11px;border:0;border-radius:999px;background:#16263b;color:#f1ece2;cursor:pointer}
+.err{color:#a33;font-size:12px;min-height:1em;margin:10px 0 0}
+a{color:#2f5d7c;font-size:12px}
+</style></head><body>
+<form id="f"><h1>中野年章</h1><p>このページは、ユーザー名とパスワードを知っている方だけが見られます。</p>
+<label for="u">ユーザー名</label><input id="u" autocomplete="username" autocapitalize="off" required>
+<label for="p">パスワード</label><input id="p" type="password" autocomplete="current-password" required>
+<button>ひらく</button><div class="err" id="e"></div>
+<p style="margin:16px 0 0"><a href="/">← トップページへ</a></p></form>
+<script>
+const D={"s": "JJRmFMXNa2ekdZHuDPRbhg==", "n": "32X3bTS4xZknZawf", "c": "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", "i": 200000};
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(u,p){
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(u+':'+p),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c)));
+  try{localStorage.setItem('site-cred',JSON.stringify([u,p]))}catch(e){}
+  document.open();document.write(t);document.close();
+}
+(async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('site-cred'))}catch(e){}
+  if(c){try{await open_(c[0],c[1]);return}catch(e){try{localStorage.removeItem('site-cred')}catch(_){}}}})();
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();
+  try{await open_(document.getElementById('u').value.trim(),document.getElementById('p').value)}
+  catch(e){document.getElementById('e').textContent='ユーザー名かパスワードが違います。'}});
+</script></body></html>
