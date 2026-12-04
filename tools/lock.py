@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives import hashes
 
 ITER = 200000
 MARK = '<!-- locked-page v1 -->'
-EXCLUDE = {'index.html'}            # トップページ
+EXCLUDE = {'index.html', 'career.html'}  # トップページと「仕事と講演」は公開
 EXCLUDE_DIRS = ('morning-dashboard/',)  # アプリ紹介・プライバシーポリシーは公開のまま
 
 def key(user, pw, salt):
