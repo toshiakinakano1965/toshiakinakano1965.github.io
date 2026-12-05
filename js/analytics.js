@@ -2,7 +2,7 @@
    測定ID は下の1か所だけ書き換えればすべてのページに反映されます。
    管理画面（/stats/）で「この端末を数えない」にした端末では計測しません。 */
 (function () {
-  var ID = 'G-XXXXXXXXXX';
+  var ID = 'G-FJ4857NJZC';
   if (ID.indexOf('XXXX') >= 0) return;               // 測定ID未設定のあいだは何もしない
   try { if (localStorage.getItem('stats-ignore') === '1') return; } catch (e) {}
   if (window.__statsLoaded) return; window.__statsLoaded = true;
