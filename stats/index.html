@@ -10,7 +10,7 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-wei
 .btn{display:inline-block;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid #16263b;background:#16263b;color:#f1ece2;text-decoration:none;cursor:pointer}
 .btn.sub{background:#fff;color:#16263b}
 .frame{background:#fff;border:1px solid #ddd5c6;border-radius:14px;overflow:hidden}
-iframe{display:block;width:100%;height:1400px;border:0}
+iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
 .note{background:#fff;border:1px solid #ddd5c6;border-radius:14px;padding:18px 20px;font-size:14px}
 .small{font-size:12px;color:#6b6a66}
 a{color:#2f5d7c}
@@ -24,14 +24,15 @@ a{color:#2f5d7c}
 </div>
 <div id="view"></div>
 <p class="small" id="ignNote"></p>
+<p class="small">表の見方: 「表示回数」＝ページが見られた回数（閲覧数）、「総ユーザー数」＝見に来た人の数（ユニークユーザー数）。月別の人数はその月に来た人を重複なしで数えたものです。数字の反映には数時間〜1日ほどかかります。表が出ない場合は「別のタブで大きく開く」を押してください。</p>
 <p class="small"><a href="/">← トップページへ</a></p>
 </main>
 <script>
 /* 下の REPORT に Looker Studio のレポートの「埋め込み用URL」を入れると、この画面に表が出ます */
-const REPORT = '';
+const REPORT = 'https://datastudio.google.com/embed/reporting/993f06bb-bee2-460c-ac4e-e0330026723e/page/TlJ0C';
 const view = document.getElementById('view'), open = document.getElementById('open');
 if (REPORT) {
-  view.innerHTML = '<div class="frame"><iframe src="' + REPORT + '" allowfullscreen></iframe></div>';
+  view.innerHTML = '<div class="frame"><iframe src="' + REPORT + '" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
   open.href = REPORT.replace('/embed/', '/');
 } else {
   open.style.display = 'none';
