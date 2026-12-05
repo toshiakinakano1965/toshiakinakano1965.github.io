@@ -26,7 +26,7 @@ async function open_(u,p){
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c)));
   try{localStorage.setItem('site-cred',JSON.stringify([u,p]))}catch(e){}
-  document.open();document.write(t);document.close();
+  document.open();document.write(t.replace(/<\/head>/i,'<script src="/js/analytics.js"><\/script></head>'));document.close();
 }
 (async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('site-cred'))}catch(e){}
   if(c){try{await open_(c[0],c[1]);return}catch(e){try{localStorage.removeItem('site-cred')}catch(_){}}}})();

@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives import hashes
 ITER = 200000
 MARK = '<!-- locked-page v1 -->'
 EXCLUDE = {'index.html', 'career.html'}  # トップページと「仕事と講演」は公開
-EXCLUDE_DIRS = ('morning-dashboard/',)  # アプリ紹介・プライバシーポリシーは公開のまま
+EXCLUDE_DIRS = ('morning-dashboard/', 'stats/')  # アプリ紹介・プライバシーポリシー、閲覧数の管理画面は公開のまま
 
 def key(user, pw, salt):
     return PBKDF2HMAC(hashes.SHA256(), 32, salt, ITER).derive(f'{user}:{pw}'.encode())
@@ -47,7 +47,7 @@ async function open_(u,p){
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c)));
   try{localStorage.setItem('site-cred',JSON.stringify([u,p]))}catch(e){}
-  document.open();document.write(t);document.close();
+  document.open();document.write(t.replace(/<\\/head>/i,'<script src="/js/analytics.js"><\\/script></head>'));document.close();
 }
 (async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('site-cred'))}catch(e){}
   if(c){try{await open_(c[0],c[1]);return}catch(e){try{localStorage.removeItem('site-cred')}catch(_){}}}})();
