@@ -82,10 +82,13 @@ hr.wave{border:0;height:22px;margin:40px auto 0;max-width:120px;background:radia
 
 footer{text-align:center;font-family:var(--sans);font-size:12px;color:var(--sub);padding:64px 20px 48px;letter-spacing:.1em}
 footer a{color:var(--sea)}
+.toc{font-family:var(--sans);font-size:12px;color:var(--sub);letter-spacing:.1em;padding:56px 0 0}
+.toc a{color:var(--sea)}
+.toc .fnav{margin-bottom:0}
 .auth{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:600;font-style:normal;letter-spacing:.08em;line-height:1.4;padding:1px 6px;margin-left:6px;border:1px solid currentColor;border-radius:4px;opacity:.75;vertical-align:middle;white-space:nowrap}
 .fnav{list-style:none;padding:0;margin:0 auto 36px;max-width:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left}
 .fnav li{border-top:1px solid var(--line);padding:8px 2px 0;line-height:1.6}
-.fnav span{display:block;font-size:10px;letter-spacing:.25em;color:var(--brass)}
+.fnav li>span{display:block;font-size:10px;letter-spacing:.25em;color:var(--brass)}
 .fnav a{text-decoration:none;font-weight:600;letter-spacing:.05em}
 @media (max-width:560px){.fnav{grid-template-columns:repeat(2,1fr)}}
 [id^=ch],#now{scroll-margin-top:16px}
@@ -128,6 +131,24 @@ footer a{color:var(--sea)}
     <li><b>家族</b><span>妻と息子。僕のいちばん大切なバンドメンバー。</span></li>
   </ul>
 </section>
+
+<nav class="toc rv">
+  <ul class="fnav">
+    <li><span>CH.1</span><a href="music/">音楽と楽器<span class="auth">要認証</span></a></li>
+    <li><span>CH.2</span><a href="sailing/">ヨット<span class="auth">要認証</span></a></li>
+    <li><span>CH.3</span><a href="hiking/">山歩き<span class="auth">要認証</span></a></li>
+    <li><span>CH.4</span><a href="cars/">クルマとドライブ<span class="auth">要認証</span></a></li>
+    <li><span>CH.5</span><a href="#ch5">ジム</a></li>
+    <li><span>CH.6</span><a href="#ch6">ゴルフ</a></li>
+    <li><span>CH.7</span><a href="#ch7">釣り</a></li>
+    <li><span>CH.8</span><a href="#ch8">マウンテンバイク</a></li>
+    <li><span>CH.9</span><a href="#ch9">スキー</a></li>
+    <li><span>CH.10</span><a href="#ch10">キャンプ</a></li>
+    <li><span>CH.11</span><a href="travel/">家族と旅行<span class="auth">要認証</span></a></li>
+    <li><span>CH.12</span><a href="career.html">仕事と講演</a></li>
+    <li><span>NOW</span><a href="blog/">最近、気になっていること。</a></li>
+  </ul>
+</nav>
 
 <section class="rv" id="ch1">
   <div class="chap">CHAPTER 1</div>
@@ -267,21 +288,6 @@ footer a{color:var(--sea)}
 </main>
 
 <footer>
-  <ul class="fnav">
-    <li><span>CH.1</span><a href="music/">音楽と楽器<span class="auth">要認証</span></a></li>
-    <li><span>CH.2</span><a href="sailing/">ヨット<span class="auth">要認証</span></a></li>
-    <li><span>CH.3</span><a href="hiking/">山歩き<span class="auth">要認証</span></a></li>
-    <li><span>CH.4</span><a href="cars/">クルマとドライブ<span class="auth">要認証</span></a></li>
-    <li><span>CH.5</span><a href="#ch5">ジム</a></li>
-    <li><span>CH.6</span><a href="#ch6">ゴルフ</a></li>
-    <li><span>CH.7</span><a href="#ch7">釣り</a></li>
-    <li><span>CH.8</span><a href="#ch8">マウンテンバイク</a></li>
-    <li><span>CH.9</span><a href="#ch9">スキー</a></li>
-    <li><span>CH.10</span><a href="#ch10">キャンプ</a></li>
-    <li><span>CH.11</span><a href="travel/">家族と旅行<span class="auth">要認証</span></a></li>
-    <li><span>CH.12</span><a href="career.html">仕事と講演</a></li>
-    <li><span>NOW</span><a href="blog/">最近、気になっていること。</a></li>
-  </ul>
   <p>© 2026 Nakano Toshiaki</p>
 </footer>
 
