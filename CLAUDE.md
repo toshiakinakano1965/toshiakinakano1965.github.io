@@ -24,9 +24,9 @@
 ## サイトの仕組み
 
 - 各ページは1ファイルで完結する手書きの HTML（ビルドなし）。
-- 公開ページは `index.html`、`career.html`、`morning-dashboard/`、`stats/` だけ。それ以外は `tools/lock.py` で暗号化された鍵付きページ。
+- 公開ページは `index.html`、`career.html`、`blog/`、`morning-dashboard/`、`stats/` だけ。それ以外は `tools/lock.py` で暗号化された鍵付きページ。
   - 編集の流れ: `unlock` → 編集 → `lock` → commit。平文のままコミットしないこと。
   - ユーザー名とパスワードは本人に聞く（ここには書かない）。
 - `index.html` から鍵付きページへのリンクには `<span class="auth">要認証</span>` を付ける。
-- ブログは `blog/YYYY-MM-DD.html`、写真は `blog/images/`、一覧は `blog/index.html`。新しい記事を足したら一覧とトップページの NOW 欄も更新する。
+- ブログは鍵なしで公開する（`lock` の対象外）。記事は `blog/YYYY-MM-DD.html`、写真は `blog/images/`、一覧は `blog/index.html`。新しい記事を足したら一覧とトップページの NOW 欄も更新する。
 - 公開する写真は、ナンバープレートのぼかし、写り込んだ人物の切り抜き、位置情報などのメタデータ削除を済ませてから載せる。

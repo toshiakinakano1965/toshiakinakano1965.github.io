@@ -1,36 +1,51 @@
 <!DOCTYPE html>
-<!-- locked-page v1 -->
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>ログイン ― 中野年章</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手のかかる車 ― 最近、気になっていること。</title>
+<meta name="description" content="中野年章の週一エッセイ「最近、気になっていること。」2026年11月30日">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f2ea;color:#23262d;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
-form{background:#fff;border:1px solid #ddd5c6;border-radius:14px;padding:30px 26px;width:min(320px,86vw)}
-h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:20px;margin:0 0 6px;letter-spacing:.05em}
-p{font-size:12px;color:#6b6a66;margin:0 0 18px;line-height:1.8}
-label{display:block;font-size:12px;color:#6b6a66;margin:12px 0 4px;letter-spacing:.1em}
-input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd5c6;border-radius:8px;background:#fbf9f5}
-button{margin-top:20px;width:100%;font-size:15px;font-weight:600;padding:11px;border:0;border-radius:999px;background:#16263b;color:#f1ece2;cursor:pointer}
-.err{color:#a33;font-size:12px;min-height:1em;margin:10px 0 0}
-a{color:#2f5d7c;font-size:12px}
-</style></head><body>
-<form id="f"><h1>中野年章</h1><p>このページは、ユーザー名とパスワードを知っている方だけが見られます。</p>
-<label for="u">ユーザー名</label><input id="u" autocomplete="username" autocapitalize="off" required>
-<label for="p">パスワード</label><input id="p" type="password" autocomplete="current-password" required>
-<button>ひらく</button><div class="err" id="e"></div>
-<p style="margin:16px 0 0"><a href="/">← トップページへ</a></p></form>
-<script>
-const D={"s": "UDq+yvgv+9RWU1g6fEO7Yg==", "n": "MnGZcHH2jKOmbAip", "c": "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", "i": 200000};
-const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function open_(u,p){
-  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(u+':'+p),'PBKDF2',false,['deriveKey']);
-  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.s),iterations:D.i,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c)));
-  try{localStorage.setItem('site-cred',JSON.stringify([u,p]))}catch(e){}
-  document.open();document.write(t.replace(/<\/head>/i,'<script src="/js/analytics.js"><\/script></head>'));document.close();
-}
-(async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('site-cred'))}catch(e){}
-  if(c){try{await open_(c[0],c[1]);return}catch(e){try{localStorage.removeItem('site-cred')}catch(_){}}}})();
-document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();
-  try{await open_(document.getElementById('u').value.trim(),document.getElementById('p').value)}
-  catch(e){document.getElementById('e').textContent='ユーザー名かパスワードが違います。'}});
-</script></body></html>
+:root{--paper:#f6f2ea;--ink:#23262d;--sub:#6b6a66;--line:#ddd5c6;--navy:#16263b;--brass:#b08a3e;--sea:#2f5d7c;
+--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","BIZ UDPMincho",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:2.05;letter-spacing:.03em;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--sea)}
+.top{background:var(--navy);color:#f1ece2;padding:20px 22px}
+.top a{color:#f1ece2;text-decoration:none;font-family:var(--sans);font-size:12px;letter-spacing:.3em}
+main{max-width:680px;margin:0 auto;padding:0 22px}
+.chap{font-family:var(--sans);font-size:12px;letter-spacing:.4em;color:var(--brass)}
+h1{font-weight:600;font-size:clamp(24px,6vw,34px);line-height:1.6;margin:8px 0 10px;letter-spacing:.05em}
+.date{font-family:var(--sans);font-size:12px;color:var(--sub);letter-spacing:.2em;margin:0 0 36px}
+p{margin:0 0 1.4em}
+figure{margin:0 -22px 36px}
+figure img{width:100%;height:auto}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--sub);padding:8px 22px 0}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:20px;font-family:var(--sans);font-size:13px}
+footer{text-align:center;font-family:var(--sans);font-size:12px;color:var(--sub);padding:64px 20px 48px;letter-spacing:.1em}
+</style>
+<script src="/js/analytics.js"></script>
+</head>
+<body>
+<div class="top"><a href="./">最近、気になっていること。</a></div>
+<main>
+<article style="padding-top:56px">
+<div class="chap">ESSAY</div>
+<h1>手のかかる車</h1>
+<p class="date"><time datetime="2026-11-30">2026年11月30日</time></p>
+<figure><img src="images/2026-11-30.jpg" alt="夜の車のメーター。橙色の警告灯がいくつも灯り、右の画面に「作動しません」の表示"><figcaption>点検帰りのメーター。</figcaption></figure>
+<p>車のメーターが、クリスマスにはまだ少し早いイルミネーションのように光っている。橙色のランプがいくつか、そして右側の小さな画面には「前進時 SCBS AT誤発進抑制制御 作動しません」という文字。僕はしばらくそれを眺めてから、小さく息をついた。やれやれ。</p>
+<p>ことの始まりは先週、とつぜん警告灯がひとつ点いたことだった。スタッドレスタイヤに履き替えたばかりのことだ。日曜日の夕方、港北ニュータウンのディーラーに持ちこんだ。コンピュータのソフトを新しくしてもらったらしく、店を出るころには、警告は減るどころか、前よりずっと盛大になっていた。</p>
+<p>正直に言って、この車はなかなか手のかかる個体だ。中古で買ってすぐ、エンジンまわりの不具合でインジェクターを交換することになった。そして今度は、冬支度を終えたとたんの警告灯だ。世の中には、何も言わずに何年も走りつづける車もある。でもうちの車は、ときどき思い出したように何かを訴える。まるで、たまには構ってほしいと言っているみたいに。</p>
+<p>それでも、今回は悪い話ばかりではなかった。この車は別の店で買ったものなので、ディーラーに持ちこむとき、僕は少し身構えていた。うちで売った車ではないですよね、という顔をされても仕方がないと思っていたのだ。でも店の人は快く受け付けてくれた。調べてもらうと、原因はリコールの対象になっている部品の近くにあるらしく、無償で直してもらえることになった。</p>
+<p>手のかかる車というのは、人に会わせてくれる車でもある。不具合が出るたびに、僕は誰かに相談し、誰かに助けてもらう。そしてそのたびに、世の中にはちゃんと親切な人がいるのだと知る。何の問題も起こさない車だったら、僕はあの店の人の顔を知ることもなかった。</p>
+<p>修理の日まで、メーターはしばらくこのままにぎやかに光りつづける。運転席に座るたびに、僕はそれを眺めて、もう一度小さく息をつく。やれやれ。でもその息には、ほんの少しだけ、感謝の気持ちもまじっている。</p>
+</article>
+<div class="nav"><a href="2026-11-27-taikoki.html">← 登る人と、続ける人</a><a href="2026-12-07.html">日曜日の夜の、もう一度 →</a></div>
+<p style="font-family:var(--sans);font-size:13px;margin-top:18px"><a href="./">記事の一覧へ</a>　<a href="../">トップページへ</a></p>
+</main>
+<footer><p>© 2026 Nakano Toshiaki</p></footer>
+</body>
+</html>
